@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <g fill="none" stroke="#D9B13B" stroke-width="1">
+    <circle cx="200" cy="200" r="28"></circle>
+    <circle cx="200" cy="144" r="28"></circle>
+    <circle cx="200" cy="256" r="28"></circle>
+    <circle cx="248.5" cy="172" r="28"></circle>
+    <circle cx="248.5" cy="228" r="28"></circle>
+    <circle cx="151.5" cy="172" r="28"></circle>
+    <circle cx="151.5" cy="228" r="28"></circle>
+    <circle cx="200" cy="88" r="28"></circle>
+    <circle cx="200" cy="312" r="28"></circle>
+    <circle cx="297" cy="144" r="28"></circle>
+    <circle cx="297" cy="256" r="28"></circle>
+    <circle cx="103" cy="144" r="28"></circle>
+    <circle cx="103" cy="256" r="28"></circle>
+    <g stroke-width="0.6" opacity="0.8">
+      <path d="M200 88 L297 144 L297 256 L200 312 L103 256 L103 144 Z"></path>
+      <path d="M200 88 L297 256 M200 88 L103 256 M297 144 L103 144 M297 144 L200 312 M103 144 L200 312 M297 256 L103 256"></path>
+      <path d="M200 88 L200 312 M103 144 L297 256 M297 144 L103 256"></path>
+      <path d="M200 144 L248.5 172 L248.5 228 L200 256 L151.5 228 L151.5 172 Z"></path>
+      <path d="M200 144 L248.5 228 M200 144 L151.5 228 M248.5 172 L151.5 172 M248.5 172 L200 256 M151.5 172 L200 256 M248.5 228 L151.5 228"></path>
+    </g>
+  </g>
+</svg>

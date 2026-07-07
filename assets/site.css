@@ -1,0 +1,242 @@
+/* Aura Oracle marketing site — layout built on top of the vendored DMTree brand tokens
+   (assets/brand/tokens/*.css). This file owns page layout only, no color/font values. */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--surface-hero);
+  color: var(--text-on-dark);
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: var(--leading-normal);
+}
+
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}
+
+a { color: inherit; }
+
+/* ── Watermark motif shared by dark sections ─────────────────────────── */
+.motif-bg {
+  position: relative;
+  overflow: hidden;
+}
+.motif-bg::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: url("brand/svg/flower-of-life.svg") center / 640px no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* ── Corner filigree, echoing the book's leaf frames ─────────────────── */
+.filigree-frame { position: relative; }
+.filigree-frame::before,
+.filigree-frame::after,
+.filigree-frame > .fc-tr,
+.filigree-frame > .fc-br {
+  content: "";
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  background: url("brand/svg/filigree-corner.svg") no-repeat;
+  background-size: contain;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.filigree-frame::before { top: 10px; left: 10px; }
+.filigree-frame::after  { bottom: 10px; right: 10px; transform: rotate(180deg); }
+.filigree-frame > .fc-tr { top: 10px; right: 10px; transform: rotate(90deg); }
+.filigree-frame > .fc-br { bottom: 10px; left: 10px; transform: rotate(-90deg); }
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-gold-solid);
+  transition: var(--transition-base);
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-gold-sm);
+}
+.btn-primary:hover { background: var(--color-gold-light); box-shadow: var(--shadow-gold-md); }
+.btn-outline {
+  background: transparent;
+  color: var(--text-on-dark);
+}
+.btn-outline:hover { background: var(--accent-glow); }
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: var(--space-48) var(--space-8) var(--space-32);
+}
+.hero .logo { width: 120px; height: 120px; margin: 0 auto var(--space-4); }
+.hero .eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 var(--space-8);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-hero-size);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 var(--space-6);
+  color: var(--text-on-dark);
+}
+.hero p.tagline {
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-10);
+  font-size: var(--text-lg);
+  color: var(--text-on-dark-subtle);
+  font-style: italic;
+}
+.hero .cta-row {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Section shell ────────────────────────────────────────────────────── */
+section { padding: var(--section-padding-y) var(--section-padding-x); }
+.section-light {
+  background: var(--surface-section);
+  color: var(--text-body);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1-size);
+  text-align: center;
+  margin: 0 0 var(--space-4);
+}
+.section-light .section-title { color: var(--text-heading); }
+.section-sub {
+  text-align: center;
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-16);
+  color: var(--text-muted);
+  font-size: var(--text-md);
+}
+.section-dark .section-sub { color: var(--text-on-dark-subtle); }
+
+/* ── How it works ─────────────────────────────────────────────────────── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-8);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+.step { text-align: center; padding: 0 var(--space-4); }
+.step .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-full);
+  color: var(--color-gold);
+  font-family: var(--font-label);
+  margin-bottom: var(--space-4);
+}
+.step h3 { font-size: var(--text-lg); font-weight: var(--weight-semi); margin: 0 0 var(--space-2); }
+.step p { color: var(--text-on-dark-subtle); font-size: var(--text-sm); margin: 0; }
+
+/* ── Features grid ────────────────────────────────────────────────────── */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-6);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+.feature-card {
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-sm);
+  border-top: 3px solid var(--color-gold);
+}
+.feature-card h3 {
+  font-size: var(--text-lg);
+  color: var(--text-heading);
+  margin: 0 0 var(--space-2);
+}
+.feature-card p { margin: 0; color: var(--text-body); font-size: var(--text-sm); }
+
+/* ── Demo callout ─────────────────────────────────────────────────────── */
+.demo-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--surface-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16) var(--space-8);
+}
+.demo-panel p.disclaimer {
+  font-size: var(--text-xs);
+  color: var(--text-on-dark-subtle);
+  margin-top: var(--space-4);
+}
+
+/* ── Contact ──────────────────────────────────────────────────────────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-8);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+.contact-card {
+  background: var(--surface-card-warm);
+  border-radius: var(--radius-lg);
+  padding: var(--space-10);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.contact-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--text-heading);
+  margin: 0 0 var(--space-3);
+}
+.contact-card p { color: var(--text-body); margin: 0 0 var(--space-6); }
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: var(--space-10) var(--space-8);
+  font-size: var(--text-xs);
+  color: var(--text-on-dark-subtle);
+}
+footer .footer-wordmark { height: 22px; width: auto; margin: 0 auto var(--space-3); opacity: 0.85; }
+footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .hero { padding: var(--space-32) var(--space-4) var(--space-20); }
+  section { padding: var(--space-16) var(--space-4); }
+}

@@ -84,10 +84,42 @@ a { color: inherit; }
 }
 .btn-outline:hover { background: var(--accent-glow); }
 
+/* ── Sticky nav ───────────────────────────────────────────────────────── */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface-hero);
+  border-bottom: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-md);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-8);
+}
+.nav-brand { display: block; line-height: 0; }
+.nav-logo { height: 32px; width: auto; }
+.nav-links { display: flex; gap: var(--space-6); flex-wrap: wrap; }
+.nav-links a {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-on-dark-subtle);
+  transition: var(--transition-base);
+}
+.nav-links a:hover { color: var(--color-gold); }
+
+/* Anchor targets should land below the sticky nav, not flush behind it */
+section, header { scroll-margin-top: 68px; }
+
 /* ── Hero ─────────────────────────────────────────────────────────────── */
 .hero {
   text-align: center;
-  padding: var(--space-48) var(--space-8) var(--space-32);
+  padding: var(--space-16) var(--space-8) var(--space-20);
 }
 .hero .logo { width: 120px; height: 120px; margin: 0 auto var(--space-4); }
 .hero .eyebrow {
@@ -237,6 +269,8 @@ footer .footer-wordmark { height: 22px; width: auto; margin: 0 auto var(--space-
 footer p { margin: 0; }
 
 @media (max-width: 640px) {
-  .hero { padding: var(--space-32) var(--space-4) var(--space-20); }
+  .hero { padding: var(--space-10) var(--space-4) var(--space-16); }
   section { padding: var(--space-16) var(--space-4); }
+  .nav-inner { flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+  .nav-links { justify-content: center; gap: var(--space-3); font-size: var(--text-xs); }
 }

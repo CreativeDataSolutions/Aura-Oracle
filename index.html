@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Oracle — personalized aura &amp; chakra readings, delivered as a keepsake book</title>
-<meta name="description" content="Aura Oracle turns a chakra/aura reading into a personalized, beautifully bound digital book — powered by AI, delivered in minutes.">
+<title>Aura Oracle</title>
+<meta name="description" content="Aura Oracle turns an aura and chakra reading into a personal, richly illustrated book. Aura Shift shows what moved between arriving and leaving a visit.">
+<meta property="og:title" content="Aura Oracle">
+<meta property="og:description" content="Every reading, bound into a book worth keeping.">
+<meta property="og:image" content="og-image.jpg">
+<meta name="theme-color" content="#0b180b">
+<link rel="artifact-thumbnail" href="og-image.jpg">
 <link rel="icon" href="assets/brand/svg/tree_logo.svg">
 <link rel="stylesheet" href="assets/brand/tokens/colors.css">
 <link rel="stylesheet" href="assets/brand/tokens/typography.css">
@@ -14,176 +19,184 @@
 </head>
 <body>
 
-<nav class="site-nav">
-  <div class="container nav-inner">
-    <a class="nav-brand" href="#top">
-      <img class="nav-logo" src="assets/brand/svg/tree_logo.svg" alt="Aura Oracle">
-    </a>
-    <div class="nav-links">
-      <a href="#how-it-works">How It Works</a>
-      <a href="#features">Features</a>
-      <a href="#book-reveals">Inside Your Book</a>
-      <a href="#demo">Demo</a>
+<nav class="nav" aria-label="Sections">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="assets/brand/svg/tree_logo.svg" alt="" width="34" height="34"><span>Aura Oracle</span></a>
+    <div class="links">
+      <a href="#try">Try a reading</a>
+      <a href="#shift">Aura Shift</a>
+      <a href="#inside">Inside the books</a>
+      <a href="#how">How it works</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
-<header class="hero motif-bg" id="top">
-  <div class="container">
-    <img class="logo" src="assets/brand/svg/tree_logo.svg" alt="">
-    <p class="eyebrow">Aura Oracle</p>
-    <h1>Every reading, bound into a book worth keeping</h1>
-    <p class="tagline">
-      Aura Oracle turns a chakra &amp; aura reading into a personalized, richly illustrated
-      digital book — generated automatically, delivered in minutes, and yours to keep.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="demo/aura-oracle-demo.html" target="_blank" rel="noopener">See a Sample Reading</a>
-      <a class="btn btn-outline" href="#contact">Get in Touch</a>
+<header class="hero" id="top">
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <img class="hero-logo" src="assets/brand/svg/tree_logo.svg" alt="DMTree" width="96" height="96">
+      <h1>Every reading, bound into a book worth keeping</h1>
+      <div class="rule"></div>
+      <p class="lede">Aura Oracle turns an aura and chakra reading into a personal, illustrated book: what today's colours mean, how your energy has moved over time, and where you sit among everyone who has been read.</p>
+      <p class="lede sub">New: <b>Aura Shift</b>, a short book showing what changed between arriving for a visit and leaving it.</p>
+      <div class="cta">
+        <a class="btn gold" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">Open a sample book</a>
+        <a class="btn line" href="#try">Try a reading</a>
+      </div>
     </div>
+    <figure class="hero-orb">
+      <svg id="orb" viewBox="0 0 400 400" role="group" aria-label="The seven chakras, crown to root. Select one to read about it."></svg>
+      <figcaption id="orbcap" aria-live="polite"><b>Seven centres, crown to root</b><span>Hover or tap a light to read about it.</span></figcaption>
+    </figure>
   </div>
 </header>
 
-<section class="section-dark motif-bg" id="how-it-works">
-  <div class="container">
-    <h2 class="section-title">How It Works</h2>
-    <p class="section-sub">
-      From a single scanned reading to a finished book, with no manual work in between.
-    </p>
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <h3>Reading captured</h3>
-        <p>A chakra/aura report is scanned like any other reading — no new hardware or workflow.</p>
+<section class="band night" id="try">
+  <div class="wrap">
+    <h2>Try a reading</h2>
+    <div class="rule"></div>
+    <p class="intro">Every chakra is read on a 0 to 10 scale. The book places each one in a band (below 4 underactive, 4 to 7.5 balanced, above 7.5 overactive) and explains it in plain words. Move the sliders, or start from a preset.</p>
+
+    <div class="try">
+      <div class="panel controls">
+        <div class="presets" role="group" aria-label="Presets">
+          <button type="button" class="chip" data-preset="sample" aria-pressed="true">Sample reader</button>
+          <button type="button" class="chip" data-preset="even" aria-pressed="false">Evenly balanced</button>
+          <button type="button" class="chip" data-preset="sky" aria-pressed="false">Head in the clouds</button>
+          <button type="button" class="chip" data-preset="ground" aria-pressed="false">Grounded doer</button>
+        </div>
+        <div id="sliders"></div>
+        <div class="bandkey"><span class="u">underactive</span><span class="b">balanced</span><span class="o">overactive</span></div>
+        <h3 class="mini">Aura colour</h3>
+        <div class="swatches" id="swatches" role="group" aria-label="Aura colour"></div>
+        <p class="essence" id="essence"></p>
       </div>
-      <div class="step">
-        <div class="num">2</div>
-        <h3>AI extraction</h3>
-        <p>Vision AI reads every chart and figure from the report and structures the data automatically.</p>
+
+      <div class="panel figure">
+        <div class="body-fig"><svg id="body" viewBox="0 0 657 498" role="group" aria-label="Chakras on the body"></svg></div>
+        <div class="readout" id="readout" aria-live="polite"></div>
+        <div class="stats" id="stats"></div>
       </div>
-      <div class="step">
-        <div class="num">3</div>
-        <h3>Personalized narrative</h3>
-        <p>An AI writer synthesizes the numbers into plain-language insight, unique to that reading.</p>
+    </div>
+    <p class="note">Sample values for illustration, not a real person's reading. A real book reads them from the scan and adds history and community context.</p>
+  </div>
+</section>
+
+<section class="band shift" id="shift">
+  <div class="wrap">
+    <h2>Aura Shift <span class="new">New</span></h2>
+    <div class="rule"></div>
+    <p class="intro">One visit, two readings: one on arrival and one before leaving. Aura Shift compares them against how much your readings usually vary, so a real change stands apart from everyday drift.</p>
+
+    <div class="shift-grid">
+      <div class="panel">
+        <div class="shift-head">
+          <p class="headline">Heart came into balance, and the aura shifted from green to blue.</p>
+          <div class="toggle" role="group" aria-label="Show reading">
+            <button type="button" data-v="a" aria-pressed="false">Arrival</button>
+            <button type="button" data-v="b" aria-pressed="true">After</button>
+            <button type="button" id="play" class="playbtn">Play the visit</button>
+          </div>
+        </div>
+        <div class="dumbbells" id="dumb"></div>
+        <div class="legend">
+          <span><i class="ring"></i>arrival</span><span><i class="dot"></i>after</span>
+          <span><b class="badge">★</b>notable change</span><span><b class="badge">★★</b>large change</span>
+          <span><b class="badge drift">drift</b>within usual variation</span>
+        </div>
       </div>
-      <div class="step">
-        <div class="num">4</div>
-        <h3>Book delivered</h3>
-        <p>A branded, paginated keepsake book is emailed straight to the recipient — no software required to view it.</p>
+      <div class="panel aura-pair">
+        <div class="pair">
+          <div class="aura-ball" style="--c:#3ddc6b"><span>Arrival</span><b>Green</b></div>
+          <svg class="arrow" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 10h50M44 3l9 7-9 7" fill="none" stroke="#e8cc72" stroke-width="2"/></svg>
+          <div class="aura-ball" style="--c:#3f6bff"><span>After</span><b>Blue</b></div>
+        </div>
+        <div class="power">
+          <div class="plabel"><span>Aura power</span><b class="num" id="pnum">61</b></div>
+          <div class="ptrack"><i id="pbar" style="width:61%"></i><em style="left:42%" title="arrival 42"></em></div>
+          <p class="small">42 on arrival, 61 after: a large change for this reader.</p>
+        </div>
+        <p class="quote">"Blues are profoundly empathetic caretakers who navigate life entirely through their hearts."</p>
+        <a class="btn gold" href="demo/aura-shift-sample.html" target="_blank" rel="noopener">Open the Aura Shift sample</a>
       </div>
+    </div>
+    <p class="note">Invented sample visit. Aura Shift reports only what was measured; it never says what caused a change.</p>
+  </div>
+</section>
+
+<section class="band vellum" id="inside">
+  <div class="wrap">
+    <h2>Inside the books</h2>
+    <div class="rule"></div>
+    <div class="tabs" role="tablist" aria-label="Book">
+      <button type="button" role="tab" id="tab-oracle" aria-selected="true" data-book="oracle">Aura Oracle</button>
+      <button type="button" role="tab" id="tab-shift" aria-selected="false" data-book="shift">Aura Shift</button>
+    </div>
+    <p class="intro dark" id="bookblurb"></p>
+    <div class="gallery">
+      <button type="button" class="nav-btn prev" aria-label="Previous page">‹</button>
+      <div class="strip" id="strip" tabindex="0" aria-label="Book pages"></div>
+      <button type="button" class="nav-btn next" aria-label="Next page">›</button>
+    </div>
+    <div class="acts" id="acts"></div>
+    <div class="cta center">
+      <a class="btn ink" id="openbook" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">Open the full sample book</a>
+    </div>
+    <p class="note dark">Both sample books are built by the real report code from invented data for a fictional "Sample Reader". No customer data appears anywhere on this site.</p>
+  </div>
+</section>
+
+<section class="band night" id="how">
+  <div class="wrap">
+    <h2>From scan to book, with no hand-copying</h2>
+    <div class="rule"></div>
+    <ol class="route">
+      <li style="--c:#ff5a5f"><span class="stop"></span><h3>Scanned as usual</h3><p>The aura photo reading is saved like any other. No new hardware, nothing new for staff to learn.</p></li>
+      <li style="--c:#ffd93d"><span class="stop"></span><h3>Every chart is read</h3><p>Vision AI lifts the chakra levels, aura colours, positions and percentages off each page and checks them in.</p></li>
+      <li style="--c:#4cd98a"><span class="stop"></span><h3>Written for one person</h3><p>The narrative comes from that person's own numbers and history, set against the whole community.</p></li>
+      <li style="--c:#8f86ff"><span class="stop"></span><h3>Delivered as a book</h3><p>A private link to the finished, self-contained book arrives by email. No app and no login.</p></li>
+    </ol>
+    <div class="promises">
+      <div><h3>Comparisons stay anonymous</h3><p>Community figures are only shown for groups of at least five people, so no one else's reading can be picked out.</p></div>
+      <div><h3>Plain words, no diagnosis</h3><p>Bands and descriptions follow traditional chakra meanings. The books describe energy, not health.</p></div>
+      <div><h3>Honest about change</h3><p>Each change is weighed against that person's usual variation, so ordinary day-to-day drift is labelled as drift.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section-light" id="features">
-  <div class="container">
-    <h2 class="section-title">Key Features</h2>
-    <p class="section-sub">Everything it takes to turn a reading into a product people want to keep.</p>
-    <div class="features">
-      <div class="feature-card">
-        <h3>Automated AI Extraction</h3>
-        <p>Every chart, graph, and figure in a source report is read automatically by vision AI — no manual data entry.</p>
+<section class="band vellum" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <div class="rule"></div>
+    <div class="contact">
+      <div class="card">
+        <h3>Your own reading</h3>
+        <p>Book an aura and chakra reading and receive it as your own Aura Oracle book.</p>
+        <a class="btn ink" href="mailto:dmitry@creative-data.solutions?subject=Aura%20reading%20request">Request a reading</a>
       </div>
-      <div class="feature-card">
-        <h3>Personalized Insight</h3>
-        <p>Each book's narrative is uniquely written for that reading, not a templated mail-merge.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Privacy by Design</h3>
-        <p>Any population comparisons are aggregated and suppressed below a minimum group size — no other individual's data is ever exposed.</p>
-      </div>
-      <div class="feature-card">
-        <h3>A Book, Not a Dashboard</h3>
-        <p>Richly designed, paginated, and self-contained — something worth keeping, not a login-only web page.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Instant, Self-Service Delivery</h3>
-        <p>Recipients claim their own book by email in seconds, or are enrolled for ongoing automatic updates.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Built for Any Reading Style</h3>
-        <p>The extraction pipeline adapts to new report layouts without re-tooling.</p>
+      <div class="card">
+        <h3>For studios and practitioners</h3>
+        <p>Offer Aura Oracle and Aura Shift books to your own clients, from the scanner you already use.</p>
+        <a class="btn ink" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enrollment">Enroll your studio</a>
       </div>
     </div>
+    <p class="note dark center">Or write to dmitry@creative-data.solutions</p>
   </div>
 </section>
 
-<section class="section-dark motif-bg" id="book-reveals">
-  <div class="container">
-    <h2 class="section-title">What Your Book Reveals</h2>
-    <p class="section-sub">
-      Not just a data readout — a full narrative arc, from where you stand today to how far
-      you've come and where you fit in the bigger picture.
-    </p>
-    <div class="features">
-      <div class="feature-card">
-        <h3>Your Current Reading</h3>
-        <p>Where your energy stands right now — chakra balance, aura color, and what today's
-          reading means, interpreted fresh each time.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Your Personal History</h3>
-        <p>What's changed since your last reading, and how your energy has trended across every
-          session you've had — not just a single snapshot.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Community Context</h3>
-        <p>See how your patterns compare to everyone else's, aggregated and privacy-protected —
-          context no single reading can give you on its own.</p>
-      </div>
-      <div class="feature-card">
-        <h3>A Narrative Written for You</h3>
-        <p>Every section is genuinely interpreted for your specific results — not a templated
-          paragraph with your name dropped in.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Guidance You Can Act On</h3>
-        <p>Each part of the book pairs its insight with a practical takeaway — something to do
-          with what you've just learned, not just something to read.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section-dark motif-bg" id="demo">
-  <div class="container">
-    <h2 class="section-title">See It In Action</h2>
-    <div class="demo-panel filigree-frame">
-      <span class="fc-tr"></span><span class="fc-br"></span>
-      <p>
-        This is the actual book format a customer receives — same design, same charts,
-        same styling.
-      </p>
-      <a class="btn btn-primary" href="demo/aura-oracle-demo.html" target="_blank" rel="noopener">Open the Sample Book</a>
-      <p class="disclaimer">Sample reading — built entirely from synthetic, randomly generated data for demonstration. No real customer data.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section-light" id="contact">
-  <div class="container">
-    <h2 class="section-title">Get in Touch</h2>
-    <p class="section-sub">Whether you want a reading of your own or want to offer this to your clients.</p>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <h3>Get Your Reading</h3>
-        <p>Individuals — request a personal aura &amp; chakra reading, delivered as your own Aura Oracle book.</p>
-        <a class="btn btn-primary" href="mailto:dmitry@creative-data.solutions?subject=Aura%20Reading%20Request">Request a Reading</a>
-      </div>
-      <div class="contact-card">
-        <h3>Offer This to Your Clients</h3>
-        <p>Studios, practitioners, and businesses — enroll to generate Aura Oracle books for your own customers.</p>
-        <a class="btn btn-primary" href="mailto:dmitry@creative-data.solutions?subject=Business%20Enrollment%20Inquiry">Enroll Your Business</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="section-dark">
-  <img class="footer-wordmark" src="assets/brand/svg/gold_text_logo.svg" alt="DMTree">
-  <p>&copy; 2026 Creative Data Solutions · Aura Oracle, powered by DMTree</p>
+<footer>
+  <img src="assets/brand/svg/gold_text_logo.svg" alt="DMTree" width="120" height="26">
+  <p>© 2026 Creative Data Solutions · Aura Oracle, powered by DMTree Wellness &amp; Healing Arts</p>
 </footer>
 
+<dialog id="lightbox" aria-label="Book page">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <img id="lbimg" alt="">
+  <div class="lb-bar"><button type="button" class="lb-prev" aria-label="Previous">‹</button><p id="lbcap"></p><button type="button" class="lb-next" aria-label="Next">›</button></div>
+</dialog>
+
+<script src="assets/site.js"></script>
 </body>
 </html>

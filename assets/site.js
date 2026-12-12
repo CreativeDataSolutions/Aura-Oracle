@@ -166,6 +166,8 @@ const orb = $('#orb');
     if (e.isIntersecting) { e.target.classList.add('in'); lensIO.unobserve(e.target); }
   }), {threshold: .3});
   $$('.lens').forEach(l => lensIO.observe(l));
+  // SMIL motion (the travelling light) ignores the CSS reduced-motion rule
+  if (calm) $$('#lenses svg').forEach(v => v.pauseAnimations && v.pauseAnimations());
 }
 
 /* ---------- a glimpse inside ---------- */

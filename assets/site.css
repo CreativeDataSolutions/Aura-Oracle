@@ -367,3 +367,54 @@ dialog img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
 .lb-bar p{margin:0;text-align:center;color:var(--stone)}
 .lb-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--pale);font-size:24px;cursor:pointer}
 @media (max-width:600px){.gallery{grid-template-columns:minmax(0,1fr)}.nav-btn{display:none}}
+
+/* ---------- insights: living icons beside each title ---------- */
+.lens svg *{transform-box:fill-box;transform-origin:center}
+.lens .halo{fill:url(#halo-g);stroke:none}
+.js .lens .halo{opacity:0;transition:opacity 1.2s ease var(--ld,0s)}
+.js .lens.in .halo{opacity:1;animation:halo 6s ease-in-out calc(var(--ld,0s) + 1.2s) infinite}
+@keyframes halo{50%{transform:scale(1.12);opacity:.55}}
+/* 1 chakra baseline: centres light up crown to root; the one outside its range glows */
+.lens .cd{stroke:none}
+.js .lens .cd{opacity:0;transition:opacity .5s ease calc(var(--ld,0s) + .3s + var(--i)*.12s)}
+.js .lens.in .cd{opacity:1;animation:centre 4.2s ease-in-out calc(var(--ld,0s) + 1.4s + var(--i)*.16s) infinite}
+@keyframes centre{8%{transform:scale(1.45);filter:brightness(1.5)}18%{transform:none;filter:none}}
+.js .lens.in .cd.out{animation:outlier 3.2s ease-in-out calc(var(--ld,0s) + 1.4s) infinite}
+@keyframes outlier{0%,100%{transform:translateX(0);filter:drop-shadow(0 0 2px #3ddc6b)}50%{transform:translateX(3px) scale(1.2);filter:drop-shadow(0 0 7px #3ddc6b)}}
+/* 2 colour journey: stops pop in along the path; a light travels it, changing colour */
+.lens .stop{stroke:rgba(255,255,255,.35);stroke-width:.8}
+.js .lens .stop{opacity:0;transform:scale(.3);transition:opacity .5s ease calc(var(--ld,0s) + .7s + var(--i)*.3s),transform .6s cubic-bezier(.3,1.7,.5,1) calc(var(--ld,0s) + .7s + var(--i)*.3s)}
+.js .lens.in .stop{opacity:1;transform:none}
+.lens .traveller{filter:drop-shadow(0 0 4px #fff8)}
+.js .lens .traveller{opacity:0;transition:opacity .8s ease calc(var(--ld,0s) + 1.8s)}
+.js .lens.in .traveller{opacity:1}
+/* 3 left and right: bars breathe out from the centre line, the two sides out of step */
+.lens .bl{transform-origin:right center}.lens .br{transform-origin:left center}
+.js .lens.in .bl{animation:sway 4.6s ease-in-out calc(var(--ld,0s) + 1s + var(--i)*.22s) infinite}
+.js .lens.in .br{animation:sway 4.6s ease-in-out calc(var(--ld,0s) + 3.3s + var(--i)*.22s) infinite}
+@keyframes sway{50%{transform:scaleX(.62)}}
+/* 4 mind, body, spirit: the three turn slowly and breathe in turn */
+.lens .trio{transform-box:view-box;transform-origin:32px 32px}
+.js .lens.in .trio{animation:turn 24s linear calc(var(--ld,0s) + 1s) infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.js .lens.in .br1,.js .lens.in .br2,.js .lens.in .br3{animation:breath 5s ease-in-out infinite}
+.js .lens.in .br2{animation-delay:1.66s}.js .lens.in .br3{animation-delay:3.33s}
+@keyframes breath{50%{transform:scale(1.16)}}
+/* 5 among everyone: the cloud drifts; you send out ripples */
+.js .lens.in .c circle{animation:drift 7s ease-in-out calc(var(--i)*-.6s) infinite alternate}
+@keyframes drift{to{transform:translate(1.8px,-2.2px)}}
+.lens .ripple{fill:none;stroke:#ffe27a;stroke-width:1}
+.js .lens .ripple{opacity:0}
+.js .lens.in .ripple{animation:ripple 3.6s ease-out calc(var(--ld,0s) + 1.4s) infinite}
+.js .lens.in .ripple.two{animation-delay:calc(var(--ld,0s) + 3.2s)}
+@keyframes ripple{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4.4)}}
+/* 6 chakras that move together: lines see-saw about the shared point */
+.lens .saw{transform-box:view-box;transform-origin:32px 32px}
+.js .lens.in .saw{animation:saw 5.5s ease-in-out calc(var(--ld,0s) + 1.4s) infinite}
+.js .lens.in .saw.b{animation-delay:calc(var(--ld,0s) + 1.6s)}
+.js .lens.in .saw.c{animation-direction:reverse}
+@keyframes saw{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+/* hover lifts the whole icon */
+.lens li svg{transition:transform .4s ease,filter .4s ease}
+.lens li:hover svg{transform:scale(1.08);filter:drop-shadow(0 0 10px rgba(255,226,122,.35))}
+@media (prefers-reduced-motion:reduce){.js .lens .halo,.js .lens .cd,.js .lens .stop,.js .lens .traveller,.js .lens .ripple{opacity:1;transform:none}}

@@ -278,7 +278,7 @@ const SHIFT = [  // name, arrival, after, size (n notable, l large, d drift) —
 /* ---------- gallery ---------- */
 const BOOKS = {
   oracle: {
-    href: 'demo/aura-oracle-sample.html',
+    href: 'demo/aura-oracle-sample.html', pages: 13,
     blurb: 'The full book for every reading: today\'s aura and chakras, how they have moved across your readings, and how you compare with everyone who has been read.',
     acts: [['Act I, today', 'Latest aura, what changed, what it means, the position map and both hands'],
            ['Act II, your story so far', 'Trends across every reading and which chakra leads over time'],
@@ -293,7 +293,7 @@ const BOOKS = {
              ['oracle-8', 'You and everyone', 'Typical levels beside the whole community']],
   },
   shift: {
-    href: 'demo/aura-shift-sample.html',
+    href: 'demo/aura-shift-sample.html', pages: 9,
     blurb: 'A focused book for one visit: what shifted between arrival and leaving, what it may mean, and how this visit fits the reader\'s story.',
     acts: [['Act I, the shift', 'Each real change, with the visual that supports it'],
            ['Act II, the whole picture', 'Every centre on the body and on its 0 to 10 band'],
@@ -315,8 +315,11 @@ const BOOKS = {
     $('#bookblurb').textContent = B.blurb;
     $('#openbook').href = B.href;
     $('#openbook').textContent = k === 'oracle' ? 'Open the full Aura Oracle sample' : 'Open the full Aura Shift sample';
+    $('#openother').href = k === 'oracle' ? 'demo/aura-shift-sample.html' : 'demo/aura-oracle-sample.html';
+    $('#openother').textContent = k === 'oracle' ? 'Open the full Aura Shift sample' : 'Open the full Aura Oracle sample';
     strip.innerHTML = B.leaves.map(([f, t, d], i) =>
-      `<button type="button" class="leaf" data-i="${i}"><img src="assets/gallery/${f}.jpg" alt="${t}: ${d}" loading="lazy" width="1000" height="932"><b>${t}</b><span>${d}</span></button>`).join('');
+      `<button type="button" class="leaf" data-i="${i}"><img src="assets/gallery/${f}.jpg" alt="${t}: ${d}" loading="lazy" width="1000" height="932"><b>${t}</b><span>${d}</span></button>`).join('') +
+      `<a class="leaf more" href="${B.href}" target="_blank" rel="noopener"><span class="more-in"><em>${B.pages} pages</em>Open the whole book<i>→</i></span><b>The full sample</b><span>Every page, as a reader receives it</span></a>`;
     $('#acts').innerHTML = B.acts.map(([t, d]) => `<div><b>${t}</b><span>${d}</span></div>`).join('');
     strip.scrollTo({left: 0});
   };

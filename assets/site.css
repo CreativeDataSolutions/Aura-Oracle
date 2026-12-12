@@ -214,6 +214,13 @@ dialog img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
 .studios{border-top:1px solid var(--line)}
 .studios .lede.center{text-align:center;margin:0 auto}
 .studios .promises{margin-top:36px}
+/* gallery: the last card opens the whole book */
+.leaf.more{text-decoration:none;color:inherit}
+.leaf.more .more-in{display:grid;place-content:center;gap:6px;aspect-ratio:1000/932;border-radius:8px;background:radial-gradient(90% 80% at 50% 40%,#173317,#0b180b);border:1px solid rgba(217,177,59,.45);color:var(--gold);font:400 26px/1.2 var(--font-display);text-align:center;font-variant:small-caps;letter-spacing:.04em;transition:box-shadow .3s}
+.leaf.more em{font:500 22px/1 "Caveat",cursive;color:var(--pale);font-variant:normal;letter-spacing:0}
+.leaf.more i{font-style:normal;font-size:30px;transition:transform .3s}
+.leaf.more:hover .more-in{box-shadow:0 0 30px rgba(217,177,59,.35)}
+.leaf.more:hover i{transform:translateX(6px)}
 /* ---------- a glimpse inside: keepsakes left on a table ---------- */
 @font-face{font-family:"Caveat";src:url("fonts/caveat-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
 .anchor{position:absolute;top:0}

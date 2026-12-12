@@ -418,3 +418,4 @@ dialog img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
 .lens li svg{transition:transform .4s ease,filter .4s ease}
 .lens li:hover svg{transform:scale(1.08);filter:drop-shadow(0 0 10px rgba(255,226,122,.35))}
 @media (prefers-reduced-motion:reduce){.js .lens .halo,.js .lens .cd,.js .lens .stop,.js .lens .traveller,.js .lens .ripple{opacity:1;transform:none}}
+footer a{color:inherit;text-underline-offset:3px}

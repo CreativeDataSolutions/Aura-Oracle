@@ -196,10 +196,6 @@ const orb = $('#orb');
     $('#bars').innerHTML = CH.map((ch, i) =>
       `<li tabindex="0" class="${i === top ? 'top' : ''}" style="--c:${ch.c};--v:${v[i]};--bd:${(.15 + i * .09).toFixed(2)}s"><span>${ch.n}</span><span class="tr"><i></i></span><span class="w">${BAND[band(v[i])]}</span></li>`).join('');
 
-    // 3: the ticket stub replays on request
-    const stub = $('#stub');
-    $('#again').addEventListener('click', () => { stub.classList.remove('seen'); void stub.offsetWidth; stub.classList.add('seen'); });
-
     // 4: a year of aura colours, hand-drawn left to right
     const year = $('#year');
     const months = 'JFMAMJJASOND';
@@ -283,73 +279,4 @@ const SHIFT = [  // name, arrival, after, size (n notable, l large, d drift) —
   setMode(shown);
 }
 
-/* ---------- gallery ---------- */
-const BOOKS = {
-  oracle: {
-    href: 'demo/aura-oracle-sample.html', pages: 13,
-    blurb: 'The full book for every reading: today\'s aura and chakras, how they have moved across your readings, and how you compare with everyone who has been read.',
-    acts: [['Act I, today', 'Latest aura, what changed, what it means, the position map and both hands'],
-           ['Act II, your story so far', 'Trends across every reading and which chakra leads over time'],
-           ['Act III, you and the community', 'Your typical levels beside everyone, in groups of five or more'],
-           ['Appendix', 'How every number is worked out, in plain words']],
-    leaves: [['oracle-0', 'Cover', 'Latest aura colour, prepared for one reader'],
-             ['oracle-1', 'Latest aura', 'What the colour means and where each centre sits today'],
-             ['oracle-2', 'What changed', 'The latest reading against the reader\'s own usual range'],
-             ['oracle-4', 'Aura position map', 'Five aura colours placed where they were read'],
-             ['oracle-5', 'Left and right hand', 'Both hands overlaid when both were scanned'],
-             ['oracle-7', 'Which chakra leads', 'The strongest centre at each reading, over time'],
-             ['oracle-8', 'You and everyone', 'Typical levels beside the whole community']],
-  },
-  shift: {
-    href: 'demo/aura-shift-sample.html', pages: 9,
-    blurb: 'A focused book for one visit: what shifted between arrival and leaving, what it may mean, and how this visit fits the reader\'s story.',
-    acts: [['Act I, the shift', 'Each real change, with the visual that supports it'],
-           ['Act II, the whole picture', 'Every centre on the body and on its 0 to 10 band'],
-           ['Act III, your journey', 'This visit against earlier ones'],
-           ['Act IV, your path', 'Harmony level, badges and gentle challenges for next time']],
-    leaves: [['shift-0', 'Cover', 'Arrival and after, for one visit'],
-             ['shift-1', 'What shifted', 'Each insight with the visual that supports it'],
-             ['shift-3', 'On the body', 'Every centre on the figure; tap one for its story'],
-             ['shift-4', 'This visit in your story', 'Each centre against the reader\'s earlier visits'],
-             ['shift-5', 'Progress and gentle challenges', 'Harmony level, path and badges earned']],
-  },
-};
-{
-  const strip = $('#strip'), lb = $('#lightbox');
-  let cur = 'oracle', li = 0;
-  const show = k => {
-    cur = k; const B = BOOKS[k];
-    $$('.tabs [role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.book === k));
-    $('#bookblurb').textContent = B.blurb;
-    $('#openbook').href = B.href;
-    $('#openbook').textContent = k === 'oracle' ? 'Open the full Aura Oracle sample' : 'Open the full Aura Shift sample';
-    $('#openother').href = k === 'oracle' ? 'demo/aura-shift-sample.html' : 'demo/aura-oracle-sample.html';
-    $('#openother').textContent = k === 'oracle' ? 'Open the full Aura Shift sample' : 'Open the full Aura Oracle sample';
-    strip.innerHTML = B.leaves.map(([f, t, d], i) =>
-      `<button type="button" class="leaf" data-i="${i}"><img src="assets/gallery/${f}.jpg" alt="${t}: ${d}" loading="lazy" width="1000" height="932"><b>${t}</b><span>${d}</span></button>`).join('') +
-      `<a class="leaf more" href="${B.href}" target="_blank" rel="noopener"><span class="more-in"><em>${B.pages} pages</em>Open the whole book<i>→</i></span><b>The full sample</b><span>Every page, as a reader receives it</span></a>`;
-    $('#acts').innerHTML = B.acts.map(([t, d]) => `<div><b>${t}</b><span>${d}</span></div>`).join('');
-    strip.scrollTo({left: 0});
-  };
-  $$('.tabs [role=tab]').forEach(t => t.addEventListener('click', () => show(t.dataset.book)));
-  const nudge = d => { const w = ($('.leaf', strip)?.offsetWidth || 360) + 18; strip.scrollBy({left: d * w, behavior: calm ? 'auto' : 'smooth'}); };
-  $('.gallery .prev').addEventListener('click', () => nudge(-1));
-  $('.gallery .next').addEventListener('click', () => nudge(1));
-  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') nudge(1); if (e.key === 'ArrowLeft') nudge(-1); });
-
-  const open = i => {
-    const L = BOOKS[cur].leaves; li = (i + L.length) % L.length;
-    const [f, t, d] = L[li];
-    $('#lbimg').src = `assets/gallery/${f}.jpg`; $('#lbimg').alt = `${t}: ${d}`;
-    $('#lbcap').textContent = `${t}: ${d}`;
-    if (!lb.open) { try { lb.showModal(); } catch (_) { lb.setAttribute('open', ''); } }
-  };
-  strip.addEventListener('click', e => { const b = e.target.closest('.leaf'); if (b) open(+b.dataset.i); });
-  $('.lb-close').addEventListener('click', () => lb.close());
-  $('.lb-prev').addEventListener('click', () => open(li - 1));
-  $('.lb-next').addEventListener('click', () => open(li + 1));
-  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') open(li + 1); if (e.key === 'ArrowLeft') open(li - 1); });
-  show('oracle');
-}
 }

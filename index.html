@@ -27,12 +27,10 @@ document.documentElement.classList.add('js');
   <div class="nav-in">
     <a class="brand" href="#top"><img src="assets/brand/svg/tree_logo.svg" alt="" width="34" height="34"><span>Aura Oracle</span></a>
     <div class="links">
-      <a href="#glimpse">A glimpse inside</a>
+      <a href="#glimpse">Moments</a>
       <a href="#shift">Aura Shift</a>
-      <a href="#inside">Inside the books</a>
       <a href="#how">What your book sees</a>
       <a class="for-studio" href="#studios">For studios</a>
-      <a href="#contact">Contact</a>
       <a class="book for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book now</a>
       <a class="book only-studio" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enquiry&amp;body=Studio%20name%3A%0ACity%3A%0AScanner%20and%20software%20version%3A%0AReadings%20per%20month%20%28roughly%29%3A%0ABooks%20that%20interest%20you%20%28Aura%20Oracle%2C%20Aura%20Shift%2C%20both%29%3A%0ABest%20way%20to%20reach%20you%3A%0A">Enroll your studio</a>
     </div>
@@ -52,7 +50,6 @@ document.documentElement.classList.add('js');
         <a class="btn gold for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book your reading</a>
         <a class="btn gold only-studio" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enquiry&amp;body=Studio%20name%3A%0ACity%3A%0AScanner%20and%20software%20version%3A%0AReadings%20per%20month%20%28roughly%29%3A%0ABooks%20that%20interest%20you%20%28Aura%20Oracle%2C%20Aura%20Shift%2C%20both%29%3A%0ABest%20way%20to%20reach%20you%3A%0A">Enroll your studio</a>
         <a class="btn line" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">Open a sample book</a>
-        <a class="btn line" href="#glimpse">Take a peek</a>
       </div>
     </div>
     <figure class="hero-orb">
@@ -65,9 +62,9 @@ document.documentElement.classList.add('js');
 <section class="band night" id="glimpse">
   <span id="try" class="anchor" aria-hidden="true"></span>
   <div class="wrap">
-    <h2>A glimpse inside</h2>
+    <h2>Moments from a book</h2>
     <div class="rule"></div>
-    <p class="intro center">Six moments from one invented reader's books, left out on the table. Yours are written from your own scan, and they keep the rest of the story.</p>
+    <p class="intro center">Five moments from one reader's books, left out on the table. Yours are written from your own scan, and they keep the rest of the story.</p>
 
     <div class="table" id="table">
       <figure class="g pol" style="--r:-3.2deg;--d:0s">
@@ -85,16 +82,6 @@ document.documentElement.classList.add('js');
         <figcaption class="hand note-r">root ran high that evening</figcaption>
       </figure>
 
-      <figure class="g stub" style="--r:-1.4deg;--d:.24s" id="stub">
-        <div class="stub-in">
-          <span class="lbl">Arrived</span><span class="lbl r">Left</span>
-          <span class="orb a"></span><span class="trail"></span><span class="orb b"></span>
-          <span class="stamp">+19<small>aura power</small></span>
-        </div>
-        <figcaption><span class="hand">arrived green, left blue</span>
-          <button type="button" class="again" id="again">Watch it again</button></figcaption>
-      </figure>
-
       <figure class="g torn" style="--r:2.6deg;--d:.06s">
         <h3>A year, in colour</h3>
         <svg class="year" id="year" viewBox="0 0 400 120" role="img" aria-label="Aura colour at each reading across a year"></svg>
@@ -103,8 +90,7 @@ document.documentElement.classList.add('js');
 
       <figure class="g dusk" style="--r:-2.2deg;--d:.18s">
         <svg class="cloud" id="cloud" viewBox="0 0 300 200" role="img" aria-label="Everyone who has been read, as a soft cloud, with one glowing point"></svg>
-        <figcaption><span class="hand">somewhere in here is you</span>
-          <span class="say">Books place each reader among everyone read, without showing anyone else.</span></figcaption>
+        <figcaption><span class="hand">somewhere in here is you</span></figcaption>
       </figure>
 
       <figure class="g peek" style="--r:3.4deg;--d:.3s">
@@ -118,7 +104,6 @@ document.documentElement.classList.add('js');
       <a class="seal for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener"><span>Your own<br>reading</span></a>
       <a class="seal only-studio" href="#studios"><span>For<br>studios</span></a>
     </div>
-    <p class="note">"Sample Reader" is invented. Nothing on this table is a real person's reading.</p>
   </div>
 </section>
 
@@ -163,30 +148,7 @@ document.documentElement.classList.add('js');
         </div>
       </div>
     </div>
-    <p class="note">Invented sample visit. Aura Shift reports only what was measured; it never says what caused a change.</p>
-  </div>
-</section>
-
-<section class="band vellum" id="inside">
-  <div class="wrap">
-    <h2>Inside the books</h2>
-    <div class="rule"></div>
-    <div class="tabs" role="tablist" aria-label="Book">
-      <button type="button" role="tab" id="tab-oracle" aria-selected="true" data-book="oracle">Aura Oracle</button>
-      <button type="button" role="tab" id="tab-shift" aria-selected="false" data-book="shift">Aura Shift</button>
-    </div>
-    <p class="intro dark" id="bookblurb"></p>
-    <div class="gallery">
-      <button type="button" class="nav-btn prev" aria-label="Previous page">‹</button>
-      <div class="strip" id="strip" tabindex="0" aria-label="Book pages"></div>
-      <button type="button" class="nav-btn next" aria-label="Next page">›</button>
-    </div>
-    <div class="acts" id="acts"></div>
-    <div class="cta center">
-      <a class="btn ink" id="openbook" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">Open the full Aura Oracle sample</a>
-      <a class="btn ink" href="demo/aura-shift-sample.html" target="_blank" rel="noopener" id="openother">Open the full Aura Shift sample</a>
-    </div>
-    <p class="note dark">Both sample books are built by the real report code from invented data for a fictional "Sample Reader". No customer data appears anywhere on this site.</p>
+    <p class="note">Aura Shift reports only what was measured; it never says what caused a change.</p>
   </div>
 </section>
 
@@ -200,9 +162,9 @@ document.documentElement.classList.add('js');
         <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="30" width="52" height="14" rx="3" class="f"/><line x1="6" y1="37" x2="58" y2="37" class="d"/><path d="M44 24 V30" class="s"/><circle cx="44" cy="18" r="5" class="gd"/></svg><h3>Your baseline</h3><p>Each centre is read against your own usual range, so only real change stands out.</p></li>
         <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 48 C 18 46, 20 30, 30 32 S 44 20, 56 14" class="s"/><circle cx="8" cy="48" r="3" class="h"/><circle cx="30" cy="32" r="4" class="h"/><circle cx="56" cy="14" r="5" class="gd"/></svg><h3>Your journey</h3><p>Every reading adds a step to your path and to the timeline of your colours.</p></li>
       </ul></div>
-      <div class="lens"><p class="hand">you, side by side</p><ul>
-        <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="32" r="9" class="o1"/><circle cx="48" cy="32" r="9" class="o2"/><path d="M27 32 H37" class="s"/><path d="M34 28 L38 32 L34 36" class="s"/></svg><h3>Before and after</h3><p>Aura Shift sets the reading you arrive with beside the one you leave with.</p></li>
+      <div class="lens"><p class="hand">you, in balance</p><ul>
         <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 V54" class="d"/><rect x="10" y="16" width="18" height="6" rx="2" class="f"/><rect x="16" y="28" width="12" height="6" rx="2" class="f"/><rect x="12" y="40" width="16" height="6" rx="2" class="f"/><rect x="36" y="16" width="14" height="6" rx="2" class="f"/><rect x="36" y="28" width="20" height="6" rx="2" class="f"/><rect x="36" y="40" width="16" height="6" rx="2" class="f"/></svg><h3>Left and right</h3><p>Both hands, centre by centre: where your two sides agree, and where one leads.</p></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" class="o1"/><circle cx="23" cy="38" r="12" class="o2"/><circle cx="41" cy="38" r="12" class="o3"/><circle cx="32" cy="33" r="3.5" class="gd"/></svg><h3>Mind, body and spirit</h3><p>How your reading divides between the three, and which one to tend next.</p></li>
       </ul></div>
       <div class="lens"><p class="hand">you, among everyone</p><ul>
         <li><svg viewBox="0 0 64 64" aria-hidden="true"><g class="c"><circle cx="20" cy="30" r="2"/><circle cx="28" cy="22" r="2"/><circle cx="36" cy="38" r="2"/><circle cx="24" cy="42" r="2"/><circle cx="44" cy="26" r="2"/><circle cx="46" cy="42" r="2"/><circle cx="14" cy="40" r="2"/><circle cx="34" cy="48" r="2"/><circle cx="40" cy="16" r="2"/><circle cx="52" cy="34" r="2"/></g><circle cx="32" cy="30" r="5" class="gd"/></svg><h3>Your place in the group</h3><p>A multivariate map of everyone's patterns shows where you sit, anonymously.</p></li>
@@ -217,51 +179,38 @@ document.documentElement.classList.add('js');
   <div class="wrap">
     <h2>For studios</h2>
     <div class="rule"></div>
-    <p class="lede center">Keep reading clients the way you do now. Each reading becomes a book with your studio's name on it.</p>
     <div class="promises">
       <div><h3>Your report, your brand</h3><p>Your studio's name, logo and booking link on every book, so clients come back to you.</p></div>
       <div><h3>Your own admin view</h3><p>A private portal for your studio: see your clients, send or resend books, and manage who gets them.</p></div>
-      <div><h3>Two books</h3><p><b>Aura Oracle</b> tells each client's story over time. <b>Aura Shift</b> shows what changed between arriving and leaving a visit.</p></div>
+      <div><h3>Nothing new to learn</h3><p>Keep your scanner and your routine. Each reading you save becomes a book and reaches your client by itself.</p></div>
     </div>
     <div class="cta center">
       <a class="btn gold" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enquiry&amp;body=Studio%20name%3A%0ACity%3A%0AScanner%20and%20software%20version%3A%0AReadings%20per%20month%20%28roughly%29%3A%0ABooks%20that%20interest%20you%20%28Aura%20Oracle%2C%20Aura%20Shift%2C%20both%29%3A%0ABest%20way%20to%20reach%20you%3A%0A">Tell us about your studio</a>
-      <a class="btn line" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">See a sample book</a>
     </div>
     <p class="note">We set up each studio individually. Write to dmitry@creative-data.solutions and we'll reply with next steps.</p>
   </div>
 </section>
 
-<section class="band vellum" id="contact">
+<section class="band vellum for-client" id="contact">
   <div class="wrap">
-    <h2><span class="for-client">Book a reading</span><span class="only-studio">Get in touch</span></h2>
+    <h2>Book a reading</h2>
     <div class="rule"></div>
     <div class="contact">
-      <div class="card for-client">
+      <div class="card">
         <h3>Your own reading</h3>
         <p>Book an aura and chakra reading and receive it as your own Aura Oracle book.</p>
         <a class="btn ink" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book now</a>
       </div>
-      <div class="card for-studio">
-        <h3>For studios and practitioners</h3>
-        <p>Offer Aura Oracle and Aura Shift books to your own clients, from the scanner you already use.</p>
-        <a class="btn ink" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enquiry&amp;body=Studio%20name%3A%0ACity%3A%0AScanner%20and%20software%20version%3A%0AReadings%20per%20month%20%28roughly%29%3A%0ABooks%20that%20interest%20you%20%28Aura%20Oracle%2C%20Aura%20Shift%2C%20both%29%3A%0ABest%20way%20to%20reach%20you%3A%0A">Enroll your studio</a>
-      </div>
     </div>
-    <p class="note dark center">Or write to dmitry@creative-data.solutions</p>
+    <p class="note dark center">Questions? Write to dmitry@creative-data.solutions</p>
   </div>
 </section>
 
 <footer>
   <img src="assets/brand/svg/gold_text_logo.svg" alt="DMTree" width="120" height="26">
   <p>© 2026 Creative Data Solutions · Aura Oracle, powered by DMTree Wellness &amp; Healing Arts</p>
-  <p class="fine">For reflection and wellbeing. The books describe energy, not health, and are not medical advice.</p>
+  <p class="fine">For reflection and wellbeing. The books describe energy, not health, and are not medical advice.<br>Every sample on this page belongs to an invented "Sample Reader"; no customer data appears on this site.</p>
 </footer>
-
-<dialog id="lightbox" aria-label="Book page">
-  <button type="button" class="lb-close" aria-label="Close">×</button>
-  <img id="lbimg" alt="">
-  <div class="lb-bar"><button type="button" class="lb-prev" aria-label="Previous">‹</button><p id="lbcap"></p><button type="button" class="lb-next" aria-label="Next">›</button></div>
-</dialog>
 
 <script src="assets/site.js"></script>
 </body>

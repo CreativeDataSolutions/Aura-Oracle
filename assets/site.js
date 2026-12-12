@@ -160,88 +160,78 @@ const orb = $('#orb');
   heroIO.observe(hero);
 }
 
-/* ---------- try a reading ---------- */
-const st = {v: [...PRESETS.sample.v], a: 'red', sel: 3};
-const body = $('#body');
-const sliders = $('#sliders');
+/* ---------- a glimpse inside ---------- */
 {
-  const defs = el('defs', {}, body);
-  CH.forEach(ch => radial(defs, 'bg-' + ch.k, ch.c, .9));
-  // aura glow and the sage lotus figure are drawn by .body-fig in CSS (--aura is set in render)
+  const table = $('#table');
+  if (table) {
+    // settle each keepsake onto the table the first time it scrolls into view
+    const glimpseIO = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('seen'); glimpseIO.unobserve(e.target); }
+    }), {threshold: .25});
+    $$('.g', table).forEach(g => glimpseIO.observe(g));
 
-  sliders.innerHTML = CH.map((ch, i) => `
-    <div class="srow" style="--c:${ch.c}" data-i="${i}">
-      <button type="button" class="nm" data-i="${i}"><i></i>${ch.n}</button>
-      <input type="range" id="r-${ch.k}" min="0" max="10" step="0.5" aria-label="${ch.n} level">
-      <output for="r-${ch.k}"></output><span class="state"></span>
-    </div>`).join('');
+    // 1: the polaroid's aura breathes; a tap shows another colour and the start of its meaning
+    const shot = $('#breath');
+    const order = ['violet', 'green', 'blue', 'yellow', 'indigo', 'orange', 'red'];
+    let ai = 0;
+    const paint = () => {
+      const a = AURA.find(x => x.k === order[ai]), b = AURA.find(x => x.k === order[(ai + 3) % order.length]);
+      shot.style.setProperty('--c1', a.c); shot.style.setProperty('--c2', b.c);
+      $('#bcol').textContent = a.k; $('#bcol').style.color = `color-mix(in srgb, ${a.c} 70%, #2a2418)`;
+      return a.e.split(/[,.]/)[0];
+    };
+    paint();
+    shot.addEventListener('click', () => { ai = (ai + 1) % order.length; $('#bsay').textContent = paint() + '…'; });
 
-  CH.forEach((ch, i) => {
-    const cy = (1 - ch.y) * 498;
-    const g = el('g', {class: 'pt', tabindex: 0, role: 'button', 'aria-label': ch.n}, body);
-    el('circle', {class: 'gl', cx: 328.5, cy, r: 20, fill: `url(#bg-${ch.k})`}, g);
-    el('circle', {class: 'sel', cx: 328.5, cy, r: 18, fill: 'none', stroke: '#f3e4aa', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', opacity: 0}, g);
-    el('circle', {class: 'core', cx: 328.5, cy, r: 8, fill: ch.c, stroke: '#3fb950', 'stroke-width': 3}, g);
-    const pick = () => { st.sel = i; render(); };
-    g.addEventListener('click', pick);
-    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-  });
+    // 2: the index card, crown to root, from the sample reader
+    const v = PRESETS.sample.v, top = v.indexOf(Math.max(...v));
+    $('#bars').innerHTML = CH.map((ch, i) =>
+      `<li tabindex="0" class="${i === top ? 'top' : ''}" style="--c:${ch.c};--v:${v[i]};--bd:${(.15 + i * .09).toFixed(2)}s"><span>${ch.n}</span><span class="tr"><i></i></span><span class="w">${BAND[band(v[i])]}</span></li>`).join('');
 
-  $('#swatches').innerHTML = AURA.map(a =>
-    `<button type="button" class="sw" style="--c:${a.c}" data-a="${a.k}" aria-label="${a.n}" title="${a.n}" aria-pressed="false"></button>`).join('');
+    // 3: the ticket stub replays on request
+    const stub = $('#stub');
+    $('#again').addEventListener('click', () => { stub.classList.remove('seen'); void stub.offsetWidth; stub.classList.add('seen'); });
+
+    // 4: a year of aura colours, hand-drawn left to right
+    const year = $('#year');
+    const months = 'JFMAMJJASOND';
+    const seq = ['green', 'green', 'yellow', 'green', 'blue', 'green', 'violet', 'green', 'green', 'blue', 'green', 'indigo'];
+    const pts = seq.map((k, i) => [22 + i * 32.5, 54 + Math.sin(i * 1.7) * 16 + (i % 3) * 4]);
+    const d = pts.map((p, i) => (i ? `S ${(p[0] - 14).toFixed(1)} ${(p[1] + (i % 2 ? 9 : -9)).toFixed(1)}, ` : 'M ') + `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+    year.innerHTML = `<path class="path" d="${d}"/>` + pts.map((p, i) => {
+      const a = AURA.find(x => x.k === seq[i]);
+      return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${seq[i] === 'green' ? 7 : 9}" fill="${a.c}" style="transition-delay:${(.4 + i * .17).toFixed(2)}s"><title>${months[i]}: ${a.n}</title></circle>` +
+        `<text x="${p[0].toFixed(1)}" y="112" text-anchor="middle">${months[i]}</text>`;
+    }).join('');
+
+    // 5: an invented cloud of readers, and one point that wanders
+    const cloud = $('#cloud');
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.283 * rnd());
+    let dots = '';
+    for (let i = 0; i < 170; i++) {
+      const c = i % 3 ? [150, 105] : [190, 92];
+      dots += `<circle class="p" cx="${(c[0] + gauss() * 46).toFixed(1)}" cy="${(c[1] + gauss() * 30).toFixed(1)}" r="${(1 + rnd() * 1.6).toFixed(1)}" opacity="${(.18 + rnd() * .35).toFixed(2)}"/>`;
+    }
+    cloud.innerHTML = dots + '<circle class="you" r="5" cx="150" cy="100"/>';
+    const you = $('.you', cloud);
+    let live = false, raf = 0;
+    const wander = t => {
+      you.setAttribute('cx', (150 + Math.sin(t / 2300) * 44 + Math.sin(t / 900) * 7).toFixed(1));
+      you.setAttribute('cy', (100 + Math.cos(t / 3100) * 26 + Math.sin(t / 1300) * 5).toFixed(1));
+      if (live && !calm) raf = requestAnimationFrame(wander);
+    };
+    const cloudIO = new IntersectionObserver(es => {
+      live = es[0].isIntersecting; cancelAnimationFrame(raf); if (live && !calm) raf = requestAnimationFrame(wander);
+    });
+    cloudIO.observe(cloud);
+
+    // 6: the envelope flap lifts on hover, focus or tap
+    const env = $('#env');
+    env.addEventListener('click', () => env.setAttribute('aria-pressed', env.getAttribute('aria-pressed') !== 'true'));
+  }
 }
-
-const render = () => {
-  $$('.srow', sliders).forEach((row, i) => {
-    const v = st.v[i], b = band(v);
-    $('input', row).value = v;
-    $('output', row).textContent = v.toFixed(1).replace('.0', '');
-    const s = $('.state', row); s.className = 'state ' + b; s.textContent = BAND[b];
-    row.classList.toggle('sel', i === st.sel);
-  });
-  $$('.pt', body).forEach((g, i) => {
-    const v = st.v[i], b = band(v), r = 4 + v * 1.0;
-    $('.core', g).setAttribute('r', r);
-    $('.core', g).setAttribute('stroke', BAND_C[b]);
-    $('.gl', g).setAttribute('r', r * 2.7);
-    const s = $('.sel', g); s.setAttribute('r', r + 8); s.setAttribute('opacity', i === st.sel ? 1 : 0);
-  });
-  const a = AURA.find(x => x.k === st.a);
-  $('.body-fig').style.setProperty('--aura', a.c);
-  $$('.sw').forEach(s => s.setAttribute('aria-pressed', s.dataset.a === st.a));
-  $('#essence').innerHTML = `<b>${a.n}.</b> ${a.e}`;
-
-  const ch = CH[st.sel], v = st.v[st.sel], b = band(v);
-  $('#readout').innerHTML = `<h3><span style="color:${ch.c}">●</span>${ch.n} <small>${ch.sk} · ${v} of 10 · ${BAND[b]}</small></h3>
-    <p>${ch.t}</p><p>${ch[b]}</p>`;
-
-  const mean = z => { const xs = st.v.filter((_, i) => CH[i].z === z); return xs.reduce((p, q) => p + q, 0) / xs.length; };
-  const up = mean('up'), lo = mean('low'), gap = up - lo;
-  const nb = st.v.filter(x => band(x) === 'b').length;
-  const mx = Math.max(...st.v), mn = Math.min(...st.v), spread = mx - mn;
-  const hi = CH[st.v.indexOf(mx)].n, lw = CH[st.v.indexOf(mn)].n;
-  const pat = spread >= 6 ? 'A strong split' : spread >= 4 ? 'A split' : spread <= 2 ? 'Integrated' : 'Mostly even';
-  const lean = Math.abs(gap) >= 1.5 ? (gap > 0 ? 'Upper centres lead' : 'Lower centres lead') : 'Even, top to base';
-  $('#stats').innerHTML = `
-    <div class="stat"><span>Balanced centres</span><b class="num">${nb} of 7</b></div>
-    <div class="stat"><span>Energy leans</span><b>${lean}</b></div>
-    <div class="stat"><span>Overall pattern</span><b>${pat}</b><span>${spread ? `${lw} ${mn} to ${hi} ${mx}` : 'all seven level'}</span></div>`;
-};
-
-sliders.addEventListener('input', e => {
-  const row = e.target.closest('.srow'); if (!row) return;
-  const i = +row.dataset.i; st.v[i] = +e.target.value; st.sel = i;
-  $$('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
-  render();
-});
-sliders.addEventListener('click', e => { const b = e.target.closest('.nm'); if (b) { st.sel = +b.dataset.i; render(); } });
-$('#swatches').addEventListener('click', e => { const b = e.target.closest('.sw'); if (b) { st.a = b.dataset.a; render(); } });
-$$('.chip').forEach(c => c.addEventListener('click', () => {
-  const p = PRESETS[c.dataset.preset]; st.v = [...p.v]; st.a = p.a;
-  $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
-  render();
-}));
-render();
 
 /* ---------- aura shift ---------- */
 const SHIFT = [  // name, arrival, after, size (n notable, l large, d drift) — from the Aura Shift sample book

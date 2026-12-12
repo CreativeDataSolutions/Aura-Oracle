@@ -160,6 +160,14 @@ const orb = $('#orb');
   heroIO.observe(hero);
 }
 
+/* ---------- what your book sees: draw the icons in once ---------- */
+{
+  const lensIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); lensIO.unobserve(e.target); }
+  }), {threshold: .3});
+  $$('.lens').forEach(l => lensIO.observe(l));
+}
+
 /* ---------- a glimpse inside ---------- */
 {
   const table = $('#table');

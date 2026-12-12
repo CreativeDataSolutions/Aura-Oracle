@@ -214,24 +214,38 @@ dialog img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
 .studios{border-top:1px solid var(--line)}
 .studios .lede.center{text-align:center;margin:0 auto}
 .studios .promises{margin-top:36px}
-/* what your book sees */
-.method{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 34px}
-.method li{position:relative;padding-left:78px;min-height:64px}
-.method svg{position:absolute;left:0;top:2px;width:60px;height:60px;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.method h3{font-size:21px;color:var(--gold);font-variant:small-caps;letter-spacing:.04em;margin-bottom:6px}
-.method p{margin:0;color:var(--stone);font-size:16px}
-.method .f{fill:rgba(217,177,59,.22);stroke:rgba(217,177,59,.6);stroke-width:1.2}
-.method .d{stroke:rgba(243,228,170,.45);stroke-width:1.2;stroke-dasharray:3 3}
-.method .s{stroke:#D9B13B;stroke-width:2}
-.method .s2{stroke:rgba(217,177,59,.55);stroke-width:2}
-.method .s3{stroke:rgba(143,134,255,.75);stroke-width:2}
-.method .gd{fill:#ffe27a;filter:drop-shadow(0 0 4px #ffd93d)}
-.method .h{fill:rgba(243,228,170,.55)}
-.method .c circle{fill:rgba(201,191,163,.55)}
-.method .o1{fill:rgba(61,220,107,.35);stroke:#3ddc6b;stroke-width:1.5}
-.method .o2{fill:rgba(63,107,255,.4);stroke:#6f8fff;stroke-width:1.5}
-@media (max-width:960px){.method{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.method{grid-template-columns:minmax(0,1fr);gap:30px}.method li{padding-left:70px}.method svg{width:52px;height:52px}}
+/* what your book sees: three lenses */
+.lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:40px}
+.lens{border-top:1px solid var(--line);padding-top:6px}
+.lens>.hand{color:var(--pale);font-size:26px;margin:0 0 18px;transform:rotate(-2deg);transform-origin:left}
+.lens ul{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.lens li{position:relative;padding-left:84px;min-height:68px}
+.lens svg{position:absolute;left:0;top:0;width:68px;height:68px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lens h3{font-size:21px;color:var(--gold);font-variant:small-caps;letter-spacing:.04em;margin-bottom:4px}
+.lens li p{margin:0;color:var(--stone);font-size:16px}
+.lens .f{fill:rgba(217,177,59,.22);stroke:rgba(217,177,59,.6);stroke-width:1.2}
+.lens .d{stroke:rgba(243,228,170,.45);stroke-width:1.2;stroke-dasharray:3 3}
+.lens .s{stroke:#D9B13B;stroke-width:2}
+.lens .s2{stroke:rgba(217,177,59,.55);stroke-width:2}
+.lens .s3{stroke:rgba(143,134,255,.75);stroke-width:2}
+.lens .gd{fill:#ffe27a;filter:drop-shadow(0 0 4px #ffd93d)}
+.lens .h{fill:rgba(243,228,170,.55)}
+.lens .c circle{fill:rgba(201,191,163,.55)}
+.lens .o1{fill:rgba(61,220,107,.35);stroke:#3ddc6b;stroke-width:1.5}
+.lens .o2{fill:rgba(63,107,255,.4);stroke:#6f8fff;stroke-width:1.5}
+.js .lens path{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.4s ease var(--ld,0s)}
+.js .lens .d{stroke-dasharray:3 3;stroke-dashoffset:0}
+.js .lens .gd,.js .lens .h,.js .lens .c circle,.js .lens rect,.js .lens .o1,.js .lens .o2{opacity:0;transition:opacity .8s ease calc(var(--ld,0s) + .6s)}
+.js .lens.in path{stroke-dashoffset:0}
+.js .lens.in .gd,.js .lens.in .h,.js .lens.in .c circle,.js .lens.in rect,.js .lens.in .o1,.js .lens.in .o2{opacity:1}
+.lens:nth-child(2){--ld:.25s}.lens:nth-child(3){--ld:.5s}
+.woven{text-align:center;margin:46px auto 0;max-width:60ch;color:var(--pale);font-size:18px}
+.woven a{color:var(--gold);white-space:nowrap}
+footer .fine{margin-top:6px;font-size:12.5px;opacity:.8}
+@media (max-width:960px){.lenses{grid-template-columns:minmax(0,1fr);gap:30px;max-width:620px;margin-inline:auto}}
+@media (max-width:600px){.lens li{padding-left:70px}.lens svg{width:54px;height:54px}}
+@media (prefers-reduced-motion:reduce){.js .lens path{stroke-dashoffset:0}.js .lens .gd,.js .lens .h,.js .lens .c circle,.js .lens rect,.js .lens .o1,.js .lens .o2{opacity:1}}
+
 /* gallery: the last card opens the whole book */
 .leaf.more{text-decoration:none;color:inherit}
 .leaf.more .more-in{display:grid;place-content:center;gap:6px;aspect-ratio:1000/932;border-radius:8px;background:radial-gradient(90% 80% at 50% 40%,#173317,#0b180b);border:1px solid rgba(217,177,59,.45);color:var(--gold);font:400 26px/1.2 var(--font-display);text-align:center;font-variant:small-caps;letter-spacing:.04em;transition:box-shadow .3s}

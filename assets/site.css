@@ -211,6 +211,13 @@ dialog img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
 .lb-bar p{margin:0;text-align:center;color:var(--stone)}
 .lb-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--pale);font-size:24px;cursor:pointer}
 
+/* audience views (see the script in index.html <head>) */
+.only-studio{display:none!important}
+.v-studio .only-studio{display:inline-flex!important}
+.v-studio h2 .only-studio{display:inline!important}
+.v-client .for-studio,.v-studio .for-client{display:none!important}
+.v-client .contact,.v-studio .contact{grid-template-columns:minmax(0,1fr);max-width:560px}
+.v-embed .nav{display:none}
 @media (max-width:960px){.try,.shift-grid{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.route::before{display:none}}
 @media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-copy{text-align:center}.hero-logo{margin:0 auto 14px}.hero .rule{margin:18px auto}.lede{margin-inline:auto}.cta{justify-content:center}#orb{max-width:380px}}
 @media (max-width:600px){body{font-size:16px}.links{gap:0 14px}.links a{font-size:14px;padding:6px 0}.nav-in{justify-content:center}.brand span{display:none}

@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="assets/brand/tokens/spacing.css">
 <link rel="stylesheet" href="assets/brand/tokens/shadows.css">
 <link rel="stylesheet" href="assets/site.css">
+<script>/* Audience views: ?view=client | studio | embed (combine: ?view=client,embed). Inside another site's iframe the page switches to embed on its own unless ?view=full. This only hides content; nothing here is secret. */
+(function(){var v=(new URLSearchParams(location.search).get('view')||'').toLowerCase().split(/[\s,+]+/).filter(Boolean),inFrame;try{inFrame=self!==top}catch(e){inFrame=true}if(inFrame&&v.indexOf('full')<0&&v.indexOf('embed')<0)v.push('embed');v.forEach(function(t){if(/^(client|studio|embed)$/.test(t))document.documentElement.classList.add('v-'+t)})})();</script>
 </head>
 <body>
 
@@ -26,9 +28,10 @@
       <a href="#try">Try a reading</a>
       <a href="#shift">Aura Shift</a>
       <a href="#inside">Inside the books</a>
-      <a href="#how">How it works</a>
+      <a class="for-studio" href="#how">How it works</a>
       <a href="#contact">Contact</a>
-      <a class="book" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book now</a>
+      <a class="book for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book now</a>
+      <a class="book only-studio" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enrollment">Enroll your studio</a>
     </div>
   </div>
 </nav>
@@ -43,7 +46,8 @@
       <p class="lede">Aura Oracle turns an aura and chakra reading into a personal, illustrated book: what today's colours mean, how your energy has moved over time, and where you sit among everyone who has been read.</p>
       <p class="lede sub">And <b>Aura Shift</b>, a short book showing what changed between arriving for a visit and leaving it.</p>
       <div class="cta">
-        <a class="btn gold" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book your reading</a>
+        <a class="btn gold for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book your reading</a>
+        <a class="btn gold only-studio" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enrollment">Enroll your studio</a>
         <a class="btn line" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">Open a sample book</a>
         <a class="btn line" href="#try">Try a reading</a>
       </div>
@@ -122,7 +126,7 @@
         </div>
         <p class="quote">"Blues are profoundly empathetic caretakers who navigate life entirely through their hearts."</p>
         <div class="cta tight">
-          <a class="btn gold" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book a visit</a>
+          <a class="btn gold for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book a visit</a>
           <a class="btn line" href="demo/aura-shift-sample.html" target="_blank" rel="noopener">Open the Aura Shift sample</a>
         </div>
       </div>
@@ -153,7 +157,7 @@
   </div>
 </section>
 
-<section class="band night" id="how">
+<section class="band night for-studio" id="how">
   <div class="wrap">
     <h2>From scan to book, with no hand-copying</h2>
     <div class="rule"></div>
@@ -173,15 +177,15 @@
 
 <section class="band vellum" id="contact">
   <div class="wrap">
-    <h2>Book a reading</h2>
+    <h2><span class="for-client">Book a reading</span><span class="only-studio">Get in touch</span></h2>
     <div class="rule"></div>
     <div class="contact">
-      <div class="card">
+      <div class="card for-client">
         <h3>Your own reading</h3>
         <p>Book an aura and chakra reading and receive it as your own Aura Oracle book.</p>
         <a class="btn ink" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book now</a>
       </div>
-      <div class="card">
+      <div class="card for-studio">
         <h3>For studios and practitioners</h3>
         <p>Offer Aura Oracle and Aura Shift books to your own clients, from the scanner you already use.</p>
         <a class="btn ink" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enrollment">Enroll your studio</a>

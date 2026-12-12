@@ -211,6 +211,9 @@ dialog img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
 .lb-bar p{margin:0;text-align:center;color:var(--stone)}
 .lb-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--pale);font-size:24px;cursor:pointer}
 
+.studios{border-top:1px solid var(--line)}
+.studios .lede.center{text-align:center;margin:0 auto}
+.studios .promises{margin-top:36px}
 /* audience views (see the script in index.html <head>) */
 .only-studio{display:none!important}
 .v-studio .only-studio{display:inline-flex!important}

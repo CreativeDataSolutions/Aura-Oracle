@@ -29,6 +29,7 @@ document.documentElement.classList.add('js');
     <div class="links">
       <a href="#glimpse">Moments</a>
       <a href="#shift">Aura Shift</a>
+      <a href="#inside">Inside the books</a>
       <a href="#how">What your book sees</a>
       <a class="for-studio" href="#studios">For studios</a>
       <a class="book for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book now</a>
@@ -49,7 +50,7 @@ document.documentElement.classList.add('js');
       <div class="cta">
         <a class="btn gold for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book your reading</a>
         <a class="btn gold only-studio" href="mailto:dmitry@creative-data.solutions?subject=Studio%20enquiry&amp;body=Studio%20name%3A%0ACity%3A%0AScanner%20and%20software%20version%3A%0AReadings%20per%20month%20%28roughly%29%3A%0ABooks%20that%20interest%20you%20%28Aura%20Oracle%2C%20Aura%20Shift%2C%20both%29%3A%0ABest%20way%20to%20reach%20you%3A%0A">Enroll your studio</a>
-        <a class="btn line" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">Open a sample book</a>
+        <a class="btn line" href="#inside">Look inside the books</a>
       </div>
     </div>
     <figure class="hero-orb">
@@ -144,11 +145,61 @@ document.documentElement.classList.add('js');
         <p class="quote">"Blues are profoundly empathetic caretakers who navigate life entirely through their hearts."</p>
         <div class="cta tight">
           <a class="btn gold for-client" href="https://app.acuityscheduling.com/schedule.php?owner=37977903&amp;appointmentType=91847447" target="_blank" rel="noopener">Book a visit</a>
-          <a class="btn line" href="demo/aura-shift-sample.html" target="_blank" rel="noopener">Open the Aura Shift sample</a>
+          <a class="btn line" href="#view-shift" data-open="shift">See inside Aura Shift</a>
         </div>
       </div>
     </div>
     <p class="note">Aura Shift reports only what was measured; it never says what caused a change.</p>
+  </div>
+</section>
+
+<section class="band vellum" id="inside">
+  <div class="wrap">
+    <h2>Inside the books</h2>
+    <div class="rule"></div>
+    <div class="tabs" role="tablist" aria-label="Choose a book">
+      <button type="button" role="tab" id="tab-oracle" aria-controls="view-oracle" aria-selected="true" data-book="oracle">Aura Oracle</button>
+      <button type="button" role="tab" id="tab-shift" aria-controls="view-shift" aria-selected="false" tabindex="-1" data-book="shift">Aura Shift</button>
+    </div>
+    <div class="book-view" role="tabpanel" id="view-oracle" aria-labelledby="tab-oracle" data-book="oracle">
+      <h3 class="view-title">Aura Oracle</h3>
+      <p class="intro dark">The full book for every reading: today's aura and chakras, how they have moved across your readings, and how you compare with everyone who has been read.</p>
+      <div class="gallery">
+        <button type="button" class="nav-btn prev" aria-label="Previous page">‹</button>
+        <div class="strip" tabindex="0" role="group" aria-label="Aura Oracle pages">
+        <button type="button" class="leaf" data-i="0"><img src="assets/gallery/oracle-0.jpg" alt="Cover: Latest aura colour, prepared for one reader" loading="lazy" width="1000" height="932"><b>Cover</b><span>Latest aura colour, prepared for one reader</span></button>
+        <button type="button" class="leaf" data-i="1"><img src="assets/gallery/oracle-1.jpg" alt="Latest aura: What the colour means and where each centre sits today" loading="lazy" width="1000" height="932"><b>Latest aura</b><span>What the colour means and where each centre sits today</span></button>
+        <button type="button" class="leaf" data-i="2"><img src="assets/gallery/oracle-2.jpg" alt="What changed: The latest reading against the reader's own usual range" loading="lazy" width="1000" height="932"><b>What changed</b><span>The latest reading against the reader's own usual range</span></button>
+        <button type="button" class="leaf" data-i="3"><img src="assets/gallery/oracle-4.jpg" alt="Aura position map: Five aura colours placed where they were read" loading="lazy" width="1000" height="932"><b>Aura position map</b><span>Five aura colours placed where they were read</span></button>
+        <button type="button" class="leaf" data-i="4"><img src="assets/gallery/oracle-5.jpg" alt="Left and right hand: Both hands overlaid when both were scanned" loading="lazy" width="1000" height="932"><b>Left and right hand</b><span>Both hands overlaid when both were scanned</span></button>
+        <button type="button" class="leaf" data-i="5"><img src="assets/gallery/oracle-7.jpg" alt="Which chakra leads: The strongest centre at each reading, over time" loading="lazy" width="1000" height="932"><b>Which chakra leads</b><span>The strongest centre at each reading, over time</span></button>
+        <button type="button" class="leaf" data-i="6"><img src="assets/gallery/oracle-8.jpg" alt="You and everyone: Typical levels beside the whole community" loading="lazy" width="1000" height="932"><b>You and everyone</b><span>Typical levels beside the whole community</span></button>
+        <a class="leaf more" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener"><span class="more-in"><em>13 pages</em>Open the whole book<i>→</i></span><b>The full Aura Oracle sample</b><span>Every page, as a reader receives it</span></a>
+        </div>
+        <button type="button" class="nav-btn next" aria-label="Next page">›</button>
+      </div>
+      <div class="acts"><div><b>Act I, today</b><span>Latest aura, what changed, what it means, the position map and both hands</span></div><div><b>Act II, your story so far</b><span>Trends across every reading and which chakra leads over time</span></div><div><b>Act III, you and the community</b><span>Your typical levels beside everyone, in groups of five or more</span></div><div><b>Appendix</b><span>How every number is worked out, in plain words</span></div></div>
+      <div class="cta center"><a class="btn ink" href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">Open the full Aura Oracle sample</a></div>
+    </div>
+    <div class="book-view" role="tabpanel" id="view-shift" aria-labelledby="tab-shift" data-book="shift">
+      <h3 class="view-title">Aura Shift</h3>
+      <p class="intro dark">A focused book for one visit: what shifted between arrival and leaving, what it may mean, and how this visit fits the reader's story.</p>
+      <div class="gallery">
+        <button type="button" class="nav-btn prev" aria-label="Previous page">‹</button>
+        <div class="strip" tabindex="0" role="group" aria-label="Aura Shift pages">
+        <button type="button" class="leaf" data-i="0"><img src="assets/gallery/shift-0.jpg" alt="Cover: Arrival and after, for one visit" loading="lazy" width="1000" height="932"><b>Cover</b><span>Arrival and after, for one visit</span></button>
+        <button type="button" class="leaf" data-i="1"><img src="assets/gallery/shift-1.jpg" alt="What shifted: Each insight with the visual that supports it" loading="lazy" width="1000" height="932"><b>What shifted</b><span>Each insight with the visual that supports it</span></button>
+        <button type="button" class="leaf" data-i="2"><img src="assets/gallery/shift-3.jpg" alt="On the body: Every centre on the figure; tap one for its story" loading="lazy" width="1000" height="932"><b>On the body</b><span>Every centre on the figure; tap one for its story</span></button>
+        <button type="button" class="leaf" data-i="3"><img src="assets/gallery/shift-4.jpg" alt="This visit in your story: Each centre against the reader's earlier visits" loading="lazy" width="1000" height="932"><b>This visit in your story</b><span>Each centre against the reader's earlier visits</span></button>
+        <button type="button" class="leaf" data-i="4"><img src="assets/gallery/shift-5.jpg" alt="Progress and gentle challenges: Harmony level, path and badges earned" loading="lazy" width="1000" height="932"><b>Progress and gentle challenges</b><span>Harmony level, path and badges earned</span></button>
+        <a class="leaf more" href="demo/aura-shift-sample.html" target="_blank" rel="noopener"><span class="more-in"><em>9 pages</em>Open the whole book<i>→</i></span><b>The full Aura Shift sample</b><span>Every page, as a reader receives it</span></a>
+        </div>
+        <button type="button" class="nav-btn next" aria-label="Next page">›</button>
+      </div>
+      <div class="acts"><div><b>Act I, the shift</b><span>Each real change, with the visual that supports it</span></div><div><b>Act II, the whole picture</b><span>Every centre on the body and on its 0 to 10 band</span></div><div><b>Act III, your journey</b><span>This visit against earlier ones</span></div><div><b>Act IV, your path</b><span>Harmony level, badges and gentle challenges for next time</span></div></div>
+      <div class="cta center"><a class="btn ink" href="demo/aura-shift-sample.html" target="_blank" rel="noopener">Open the full Aura Shift sample</a></div>
+    </div>
+    <p class="note dark">Both sample books are built by the real report code from invented data for a fictional "Sample Reader".</p>
   </div>
 </section>
 
@@ -171,7 +222,7 @@ document.documentElement.classList.add('js');
         <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50 L56 14" class="s"/><path d="M8 42 L56 24" class="s2"/><path d="M8 14 L56 48" class="s3"/><circle cx="40" cy="26" r="4" class="gd"/></svg><h3>Group dynamics</h3><p>Which centres rise together or trade off across everyone, and where your healing practice might turn next.</p></li>
       </ul></div>
     </div>
-    <p class="woven">All of it written into one personal story, in plain words. <a href="demo/aura-oracle-sample.html" target="_blank" rel="noopener">See it in the sample book</a></p>
+    <p class="woven">All of it written into one personal story, in plain words. <a href="#inside">See it inside the books</a></p>
   </div>
 </section>
 
@@ -211,6 +262,12 @@ document.documentElement.classList.add('js');
   <p>© 2026 Creative Data Solutions · Aura Oracle, powered by DMTree Wellness &amp; Healing Arts</p>
   <p class="fine">For reflection and wellbeing. The books describe energy, not health, and are not medical advice.<br>Every sample on this page belongs to an invented "Sample Reader"; no customer data appears on this site.</p>
 </footer>
+
+<dialog id="lightbox" aria-label="Book page">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <img id="lbimg" alt="">
+  <div class="lb-bar"><button type="button" class="lb-prev" aria-label="Previous">‹</button><p id="lbcap"></p><button type="button" class="lb-next" aria-label="Next">›</button></div>
+</dialog>
 
 <script src="assets/site.js"></script>
 </body>

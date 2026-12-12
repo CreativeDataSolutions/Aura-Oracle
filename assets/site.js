@@ -279,4 +279,52 @@ const SHIFT = [  // name, arrival, after, size (n notable, l large, d drift) —
   setMode(shown);
 }
 
+/* ---------- inside the books: tabbed views (arrow keys / Home / End), carousel, lightbox ---------- */
+{
+  const tabs = $$('#inside [role=tab]'), views = $$('#inside [role=tabpanel]'), lb = $('#lightbox');
+  let cur = 'oracle', li = 0;
+  const select = (k, focus) => {
+    cur = k;
+    tabs.forEach(t => { const on = t.dataset.book === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    views.forEach(v => { v.hidden = v.dataset.book !== k; });
+    const strip = $(`#view-${k} .strip`); if (strip) strip.scrollLeft = 0;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t.dataset.book));
+    t.addEventListener('keydown', e => {
+      const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); select(tabs[(n + tabs.length) % tabs.length].dataset.book, true);
+    });
+  });
+  // links elsewhere on the page that open a given view (e.g. "See inside Aura Shift")
+  $$('[data-open]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); select(a.dataset.open);
+    $('#inside').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+  }));
+  if (/^#view-(oracle|shift)$/.test(location.hash)) select(location.hash.slice(6));
+
+  views.forEach(v => {
+    const strip = $('.strip', v);
+    const nudge = d => { const w = ($('.leaf', strip)?.offsetWidth || 360) + 18; strip.scrollBy({left: d * w, behavior: calm ? 'auto' : 'smooth'}); };
+    $('.prev', v).addEventListener('click', () => nudge(-1));
+    $('.next', v).addEventListener('click', () => nudge(1));
+    strip.addEventListener('keydown', e => { if (e.target !== strip) return; if (e.key === 'ArrowRight') nudge(1); if (e.key === 'ArrowLeft') nudge(-1); });
+    strip.addEventListener('click', e => { const b = e.target.closest('button.leaf'); if (b) open(+b.dataset.i); });
+  });
+
+  const pages = () => $$(`#view-${cur} button.leaf`);
+  const open = i => {
+    const L = pages(); li = (i + L.length) % L.length;
+    const img = $('img', L[li]);
+    $('#lbimg').src = img.src; $('#lbimg').alt = img.alt; $('#lbcap').textContent = img.alt;
+    if (!lb.open) { try { lb.showModal(); } catch (_) { lb.setAttribute('open', ''); } }
+  };
+  $('.lb-close').addEventListener('click', () => lb.close());
+  $('.lb-prev').addEventListener('click', () => open(li - 1));
+  $('.lb-next').addEventListener('click', () => open(li + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') open(li + 1); if (e.key === 'ArrowLeft') open(li - 1); });
+  select(cur);
+}
 }

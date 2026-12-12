@@ -327,3 +327,43 @@ footer .fine{margin-top:6px;font-size:12.5px;opacity:.8}
   .drow{grid-template-columns:90px minmax(0,1fr) 72px;gap:8px}.drow .badge{grid-column:3}.drow .vals{grid-column:3;grid-row:1;align-self:start}.drow{grid-template-rows:auto auto}.drow .trk{grid-row:1/3;grid-column:2}.drow .nm{grid-row:1/3}
   .stats,.promises,.contact{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.nav-btn{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- inside the books: tabbed views, page carousel, lightbox ---------- */
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #0f260f;background:none;color:#0f260f;cursor:pointer;font-size:16px}
+.tabs button[aria-selected=true]{background:#0f260f;color:var(--gold)}
+.tabs button:focus-visible{outline:2px dashed #a07c1e;outline-offset:3px}
+html:not(.js) .tabs{display:none}
+.view-title{text-align:center;color:#0f260f;font-variant:small-caps;letter-spacing:.05em;font-size:26px;margin:30px 0 4px}
+.js .view-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.book-view[hidden]{display:none}
+.gallery{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px;scrollbar-width:thin}
+.strip:focus-visible{outline:2px dashed #a07c1e;outline-offset:4px}
+.leaf{flex:0 0 min(360px,78vw);scroll-snap-align:center;margin:0;background:none;border:0;padding:0;text-align:left;cursor:zoom-in;font:inherit}
+.leaf img{border-radius:8px;box-shadow:0 14px 34px rgba(15,38,15,.35),0 0 0 1px rgba(15,38,15,.25);aspect-ratio:1000/932;object-fit:cover;width:100%;height:auto;transition:transform .3s}
+.leaf:hover img,.leaf:focus-visible img{transform:translateY(-4px)}
+.leaf:focus-visible{outline:2px dashed #a07c1e;outline-offset:4px}
+.leaf b{display:block;margin-top:12px;font-weight:400;font-size:19px;color:#0f260f;font-variant:small-caps;letter-spacing:.04em}
+.leaf span{display:block;font-size:15px;color:var(--bark);line-height:1.45}
+.leaf.more{text-decoration:none;color:inherit;cursor:pointer}
+.leaf.more .more-in{display:grid;place-content:center;gap:6px;aspect-ratio:1000/932;border-radius:8px;background:radial-gradient(90% 80% at 50% 40%,#173317,#0b180b);border:1px solid rgba(217,177,59,.45);color:var(--gold);font:400 26px/1.2 var(--font-display);text-align:center;font-variant:small-caps;letter-spacing:.04em;transition:box-shadow .3s}
+.leaf.more em{font:500 22px/1 "Caveat",cursive;color:var(--pale);font-variant:normal;letter-spacing:0}
+.leaf.more i{font-style:normal;font-size:30px;transition:transform .3s}
+.leaf.more:hover .more-in{box-shadow:0 0 30px rgba(217,177,59,.35)}
+.leaf.more:hover i{transform:translateX(6px)}
+.nav-btn{width:46px;height:46px;border-radius:50%;border:1px solid #0f260f;background:var(--vellum);color:#0f260f;font-size:26px;line-height:1;cursor:pointer}
+.nav-btn:hover{background:#0f260f;color:var(--gold)}
+html:not(.js) .nav-btn{visibility:hidden}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px 24px;margin:30px 0 8px;padding:20px 0;border-top:1px solid rgba(15,38,15,.15);border-bottom:1px solid rgba(15,38,15,.15)}
+.acts div b{display:block;font-weight:400;font-variant:small-caps;letter-spacing:.05em;color:#2e5c2e;font-size:17px}
+.acts div span{font-size:15px;color:var(--bark)}
+.book-view .cta.center{margin-top:26px}
+dialog{border:1px solid var(--line);border-radius:12px;background:#0b180b;color:var(--pale);padding:12px;max-width:min(980px,96vw);max-height:96vh}
+dialog::backdrop{background:rgba(4,10,4,.85)}
+dialog img{max-height:78vh;width:auto;margin:0 auto;border-radius:6px}
+.lb-close{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;background:rgba(11,24,11,.8);border-radius:50%;font-size:26px;cursor:pointer;color:var(--pale);z-index:1}
+.lb-bar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;margin-top:10px}
+.lb-bar p{margin:0;text-align:center;color:var(--stone)}
+.lb-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--pale);font-size:24px;cursor:pointer}
+@media (max-width:600px){.gallery{grid-template-columns:minmax(0,1fr)}.nav-btn{display:none}}
